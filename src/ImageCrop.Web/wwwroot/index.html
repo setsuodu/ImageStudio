@@ -366,13 +366,13 @@
                         <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
                             <label style="font-size:13px;color:#555;">类型：</label>
                             <select id="hfModelType" style="padding:6px 10px; border:1px solid #ddd; border-radius:3px;">
-                                <option value="loras">LoRA → .models/loras</option>
-                                <option value="checkpoints">主模型 / Checkpoint → .models/checkpoints</option>
-                                <option value="vae">VAE → .models/vae</option>
-                                <option value="controlnet">ControlNet → .models/controlnet</option>
-                                <option value="embeddings">Embedding → .models/embeddings</option>
-                                <option value="upscale_models">Upscale → .models/upscale_models</option>
-                                <option value="clip">CLIP / Text Encoder → .models/clip</option>
+                                <option value="loras">LoRA → ./models/loras</option>
+                                <option value="checkpoints">主模型 / Checkpoint → ./models/checkpoints</option>
+                                <option value="vae">VAE → ./models/vae</option>
+                                <option value="controlnet">ControlNet → ./models/controlnet</option>
+                                <option value="embeddings">Embedding → ./models/embeddings</option>
+                                <option value="upscale_models">Upscale → ./models/upscale_models</option>
+                                <option value="clip">CLIP / Text Encoder → ./models/clip</option>
                                 <option value="other">其他 / 自定义目录</option>
                             </select>
                             <button onclick="convertHfLink()" style="padding:6px 16px; cursor:pointer; background:#0078d4; color:#fff; border:none; border-radius:3px;">生成命令</button>
@@ -380,7 +380,7 @@
                         </div>
                         <textarea id="hfCommandOutput" readonly rows="3" placeholder="生成的 hf download 命令会显示在这里" style="width:100%; box-sizing:border-box; padding:10px; font-family:Consolas,monospace; font-size:13px; border:1px solid #ddd; border-radius:4px; background:#f8f8f8; resize:vertical;"></textarea>
                         <div style="font-size:12px;color:#888;margin-top:8px;">
-                            支持 <code>blob/</code>、<code>resolve/</code> 链接。会尽量从文件名/路径猜测类型（lora / vae 等），但<strong>无法 100% 准确</strong>，请用下拉框确认。示例：<code>hf download user/repo file.safetensors --local-dir .models/loras</code>
+                            支持 <code>blob/</code>、<code>resolve/</code> 链接。会尽量从文件名/路径猜测类型（lora / vae 等），但<strong>无法 100% 准确</strong>，请用下拉框确认。示例：<code>hf download user/repo file.safetensors --local-dir ./models/loras</code>
                         </div>
                     </div>
                 </div>
@@ -1052,9 +1052,9 @@
             autoDetectHfType();
 
             const modelType = document.getElementById('hfModelType').value;
-            let localDir = '.models/' + modelType;
+            let localDir = './models/' + modelType;
             if (modelType === 'other') {
-                localDir = '.models';
+                localDir = './models';
             }
 
             let cmd;
